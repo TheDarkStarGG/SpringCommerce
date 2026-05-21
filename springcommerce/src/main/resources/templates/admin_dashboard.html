@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - SpringCommerce</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+        }
+
+        .navbar {
+            background-color: #3f51b5;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 24px;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .navbar .nav-links a {
+            color: white;
+            margin-left: 24px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .filter-form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .filter-form h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .filter-form input, .filter-form select {
+            padding: 10px;
+            margin: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            min-width: 180px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 16px;
+            flex-grow: 1;
+        }
+
+        .card-body h4 {
+            margin: 0 0 10px;
+            color: #3f51b5;
+        }
+
+        .card-body p {
+            margin: 0 0 12px;
+            color: #444;
+        }
+
+        .card-body .details {
+            font-size: 14px;
+            margin-top: auto;
+            color: #555;
+        }
+
+        .card-actions {
+            padding: 16px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            color: white;
+        }
+
+        .btn-update {
+            background-color: #f50057;
+        }
+
+        .btn-delete {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">E-Commerce</div>
+    <div class="nav-links">
+        <a th:href="@{/admin/dashboard}">DASHBOARD</a>
+        <a th:href="@{/admin/products}">PRODUCT</a>
+        <a th:href="@{/admin/analytics}">ANALYTICS</a>
+        <a th:href="@{/admin/orders}">ORDERS</a>
+        <a th:href="@{/logout}">LOGOUT</a>
+    </div>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+    <!-- Product Filter -->
+    <form class="filter-form" th:action="@{/admin/dashboard}" method="get">
+        <h3>Filter Products</h3>
+        <input type="text" name="name" th:value="${name}" placeholder="Product Name">
+        <input type="text" name="category" th:value="${category}" placeholder="Category">
+        <input type="text" name="brand" th:value="${brand}" placeholder="Brand">
+        <input type="text" name="color" th:value="${color}" placeholder="Color">
+        <input type="number" name="minPrice" th:value="${minPrice}" placeholder="Min Price">
+        <input type="number" name="maxPrice" th:value="${maxPrice}" placeholder="Max Price">
+        <button class="btn btn-update" type="submit">Search</button>
+    </form>
+
+    <!-- Product Cards -->
+    <div class="product-grid">
+        <!-- Loop starts -->
+        <div class="card" th:each="product : ${products}">
+            <img th:src="@{${product.imageUrl}}" alt="Product Image">
+            <div class="card-body">
+                <h4 th:text="${product.name}">Product Name</h4>
+                <p th:text="${product.description}">Short description of the product...</p>
+                <div class="details">
+                    <p>Price: <span th:text="'$' + ${product.price}">200</span></p>
+                    <p>Category: <span th:text="${product.category}">Fitness</span></p>
+                    <p>Color: <span th:text="${product.color}">Black</span></p>
+                    <p>Brand: <span th:text="${product.brand}">Brand</span></p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn btn-update" th:onclick="'window.location.href=\'/admin/products/edit/' + ${product.id} + '\''">Update</button>
+                <form th:action="@{/admin/products/delete}" method="post" style="display:inline;">
+                    <input type="hidden" name="id" th:value="${product.id}" />
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <button type="submit" class="btn btn-delete"
+                            onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');">
+                        Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+        <!-- Loop ends -->
+    </div>
+</div>
+
+</body>
+</html>

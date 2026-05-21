@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Orders - SpringCommerce</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+        }
+
+        .navbar {
+            background-color: #3f51b5;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+        }
+
+        .navbar .logo {
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        .navbar .nav-links a {
+            color: white;
+            margin-left: 24px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .container {
+            margin: 40px auto;
+            max-width: 1000px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f1f1f1;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">E-Commerce</div>
+    <div class="nav-links">
+        <a th:href="@{/customer/dashboard}">DASHBOARD</a>
+        <a th:href="@{/customer/cart}">CART</a>
+        <a th:href="@{/customer/orders}">ORDERS</a>
+        <a th:href="@{/customer/profile}">PROFILE</a>
+        <a th:href="@{/logout}">LOGOUT</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2>My Orders</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Total Amount</th>
+            <th>Description</th>
+            <th>Payment</th>
+            <th>Address</th>
+            <th>Date</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order : ${orders}">
+            <td th:text="${order.id}">12345</td>
+            <td th:text="${order.total}">$250</td>
+            <td th:text="${order.description}">Order details</td>
+            <td th:text="${order.paymentMethod}">Cash On Delivery</td>
+            <td th:text="${order.address}">123 Street</td>
+            <td th:text="${order.date}">10/09/2023</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

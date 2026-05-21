@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Orders</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+        }
+
+        .navbar {
+            background-color: #3f51b5;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+        }
+
+        .navbar .logo {
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        .navbar .nav-links a {
+            color: white;
+            margin-left: 24px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .container {
+            margin: 40px auto;
+            max-width: 1000px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f1f1f1;
+            font-weight: bold;
+        }
+
+        .btn-approve {
+            background-color: #3f51b5;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-approve:hover {
+            background-color: #2c3e9f;
+        }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">E-Commerce</div>
+    <div class="nav-links">
+        <a th:href="@{/admin/dashboard}">DASHBOARD</a>
+        <a th:href="@{/admin/products}">PRODUCT</a>
+        <a th:href="@{/admin/analytics}">ANALYTICS</a>
+        <a th:href="@{/admin/orders}">ORDERS</a>
+        <a th:href="@{/logout}">LOGOUT</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Order Management</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>User Name</th>
+            <th>Total Amount</th>
+            <th>Description</th>
+            <th>Payment</th>
+            <th>Address</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order : ${orders}">
+            <td th:text="${order.id}">12345</td>
+            <td th:text="${order.user.name}">John Doe</td> <!-- ✅ sửa chỗ này -->
+            <td th:text="${order.total}">$250</td>
+            <td th:text="${order.description}">Order details</td>
+            <td th:text="${order.paymentMethod}">Cash On Delivery</td>
+            <td th:text="${order.address}">123 Street</td>
+            <td th:text="${order.date}">10/09/2023</td>
+            <td>
+                <!-- ✅ nếu đã duyệt -->
+                <span th:if="${order.approved}" style="color: green;">Đã duyệt</span>
+
+                <!-- ✅ nếu chưa duyệt -->
+                <form th:if="${!order.approved}" th:action="@{'/admin/orders/approve/' + ${order.id}}" method="post">
+                    <button class="btn-approve" type="submit">Duyệt</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

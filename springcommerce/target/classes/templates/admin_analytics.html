@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Analytics</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+        }
+
+        .navbar {
+            background-color: #3f51b5;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+        }
+
+        .navbar .logo {
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        .navbar .nav-links a {
+            color: white;
+            margin-left: 24px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            flex: 1 1 45%;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #2196f3;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .card .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3f51b5;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">E-Commerce</div>
+    <div class="nav-links">
+        <a th:href="@{/admin/dashboard}">DASHBOARD</a>
+        <a th:href="@{/admin/products}">PRODUCT</a>
+        <a th:href="@{/admin/analytics}">ANALYTICS</a>
+        <a th:href="@{/admin/orders}">ORDERS</a>
+        <a th:href="@{/logout}">LOGOUT</a>
+    </div>
+</div>
+
+<!-- Analytics content -->
+<div class="container">
+    <!-- Orders -->
+    <div class="card">
+        <div class="icon">O</div>
+        <h3>Total Orders</h3>
+        <div class="value" th:text="${totalOrders}">0</div>
+    </div>
+
+    <!-- Earnings -->
+    <div class="card">
+        <div class="icon">E</div>
+        <h3>Total Earnings</h3>
+        <div class="value" th:text="'$' + ${totalEarnings}">0.00</div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile - SpringCommerce</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+        }
+
+        .navbar {
+            background-color: #3f51b5;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 24px;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .navbar .nav-links a {
+            color: white;
+            margin-left: 24px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .profile-container {
+            max-width: 500px;
+            margin: 80px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .profile-container input {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .email-display {
+            text-align: left;
+            font-size: 16px;
+            margin: 12px 0;
+        }
+
+        .save-btn {
+            width: 100%;
+            background-color: #3f51b5;
+            color: white;
+            padding: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+
+        .change-pass {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #d81b60;
+        }
+
+        .change-pass a {
+            color: #d81b60;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">E-Commerce</div>
+    <div class="nav-links">
+        <a th:href="@{/customer/dashboard}">DASHBOARD</a>
+        <a th:href="@{/customer/cart}">CART</a>
+        <a th:href="@{/customer/orders}">ORDERS</a>
+        <a th:href="@{/customer/profile}">PROFILE</a>
+        <a th:href="@{/logout}">LOGOUT</a>
+    </div>
+</div>
+
+<!-- Profile Form -->
+<div class="profile-container">
+    <form th:action="@{/customer/profile}" method="post" th:object="${user}">
+        <div class="email-display">
+            <strong>Email:</strong> <span th:text="${user.email}">user@example.com</span>
+        </div>
+        <input type="text" th:field="*{name}" placeholder="Name" />
+        <button class="save-btn" type="submit">Save</button>
+    </form>
+    <div class="change-pass">
+        <p><a th:href="@{/customer/change-password}">Want to change the password?</a></p>
+    </div>
+</div>
+
+</body>
+</html>
